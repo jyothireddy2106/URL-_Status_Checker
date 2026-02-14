@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>URL Status Checker</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 60px;
+        }
+        input {
+            width: 300px;
+            padding: 8px;
+        }
+        button {
+            padding: 8px 15px;
+            margin-top: 10px;
+        }
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>URL Status Checker</h2>
+
+    <form method="post">
+        <input type="text" name="url" placeholder="Enter website URL" required>
+        <br>
+        <button type="submit">Check Status</button>
+    </form>
+
+    {% if result %}
+        <div class="result">
+            {{ result }}
+            {% if status_code %}
+                <br>Status Code: {{ status_code }}
+            {% endif %}
+        </div>
+    {% endif %}
+
+</body>
+</html>
